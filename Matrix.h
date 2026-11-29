@@ -15,6 +15,7 @@ class Matrix
         Matrix(const Matrix& m);
         ~Matrix();
         Matrix& operator=(const Matrix& m);
+        double operator()(int row, int column) const;
         Proxy operator()(int row, int column);
         double read(int row, int column) const;
         void write(int row, int column, double value);
@@ -48,4 +49,5 @@ class Matrix::Proxy
     public:
         operator double() const;
         Proxy& operator=(double value);
+        Proxy& operator=(const Proxy& other);
 };

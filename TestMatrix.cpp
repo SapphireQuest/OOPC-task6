@@ -17,5 +17,9 @@ int main()
     Matrix d = e;
     d(0,0) = 7;
     std::cout << e(0,0) << " " << d(0,0) << std::endl;
+
+    const Matrix k(2,2,4);
+    std::cout << k(1,1) << std::endl;
+    // k(1,1) = 5;
     return 0;
 }

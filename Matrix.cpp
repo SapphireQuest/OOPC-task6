@@ -91,8 +91,7 @@ Matrix::Proxy::Proxy(Matrix& m, int row, int column) : m(m), row(row), column(co
 
 Matrix::Proxy Matrix::operator()(int row, int column)
 {
-    Proxy p(*this, row, column);
-    return p;
+    return Proxy(*this, row, column);
 }
 
 Matrix::Proxy::operator double() const
@@ -126,4 +125,17 @@ void Matrix::write(int row, int column, double value)
         this->block = newBlock;
     }
     this->block->data[row][column] = value;
+}
+
+
+Matrix::Proxy& Matrix::Proxy::operator=(const Proxy& other)
+{
+    double value = other.m.read(other.row, other.column);
+    this->m.write(row, column, value);
+    return *this;
+}
+
+double Matrix::operator()(int row, int column) const
+{
+    return this->read(row, column);
 }
