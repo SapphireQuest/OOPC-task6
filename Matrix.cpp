@@ -68,3 +68,20 @@ void Matrix::release()
         delete block;
     }
 }
+
+
+std::ostream& operator<<(std::ostream& os, const Matrix& m)
+{
+    int rows = m.block->rows;
+    int cols = m.block->columns;
+    for(int r = 0; r < rows; r++)
+    {
+        for(int c = 0; c < cols;c++)
+        {
+            os << m.block->data[r][c];
+            os << " ";
+        }
+        os << "\n";
+    }
+    return os;
+}

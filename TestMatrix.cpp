@@ -9,5 +9,7 @@ int main()
     Matrix b(10,10);
     Matrix c = a;
     a = b;
+
+    std::cout << c << std::endl;
     return 0;
 }

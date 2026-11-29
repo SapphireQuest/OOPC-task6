@@ -18,6 +18,7 @@ class Matrix
         Proxy operator()(int row, int column);
         double read(int row, int column) const;
         void write(int row, int column, double value);
+        friend std::ostream& operator<<(std::ostream& os, const Matrix& m);
 };
 
 class Matrix::Data_Block
