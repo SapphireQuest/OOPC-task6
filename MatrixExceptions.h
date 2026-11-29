@@ -1,0 +1,14 @@
+#pragma once
+#include <exception>
+
+class MatrixException : public std::exception
+{
+    public:
+        const char* what() const noexcept override { return "Basic exception"; }
+};
+
+class InvalidSizeException : public MatrixException
+{
+    public:
+        const char* what() const noexcept override { return "Invalid Size of the Matrix."; }
+};

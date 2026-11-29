@@ -1,4 +1,5 @@
-#include "Matrix.h" 
+#include "Matrix.h"
+#include "MatrixExceptions.h" 
 #include <iostream>
 
 Matrix::Data_Block::Data_Block(int rows, int columns, double value)
@@ -30,7 +31,7 @@ Matrix::Matrix(int rows, int columns, double value)
 {
     if(!isSizeValid(rows, columns))
     {
-        //TODO throw error
+        throw InvalidSizeException();
     }
     block = new Data_Block(rows, columns, value);
 }

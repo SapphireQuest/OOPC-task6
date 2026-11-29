@@ -1,4 +1,5 @@
 #include "Matrix.h"
+#include "MatrixExceptions.h"
 
 #include <iostream>
 
@@ -21,5 +22,14 @@ int main()
     const Matrix k(2,2,4);
     std::cout << k(1,1) << std::endl;
     // k(1,1) = 5;
+
+    try{
+        Matrix z(0,3);
+    }
+    catch (const MatrixException& e)
+    {
+        std::cout << e.what() << std::endl;
+    }
+
     return 0;
 }
