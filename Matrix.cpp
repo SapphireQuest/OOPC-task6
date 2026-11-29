@@ -113,5 +113,17 @@ Matrix::Proxy& Matrix::Proxy::operator=(double value)
 
 void Matrix::write(int row, int column, double value)
 {
+    if(this->block->refcount > 1)
+    {
+        int numOfRows = this->block->rows;
+        int numOfCols = this->block->columns;
+        Matrix::Data_Block* newBlock = new Data_Block(numOfRows, numOfCols, 0);
+        for(int i = 0; i < numOfRows*numOfCols; i++)
+        {
+            newBlock->data[0][i] = this->block->data[0][i];
+        }
+        this->block->refcount--;
+        this->block = newBlock;
+    }
     this->block->data[row][column] = value;
 }
