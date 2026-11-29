@@ -43,7 +43,9 @@ class Matrix::Proxy
     Matrix& m;
 
     int row, column;
-    double value;
-    Proxy();
-    ~Proxy();
+    Proxy(Matrix& m, int row, int column);
+
+    public:
+        operator double() const;
+        Proxy& operator=(double value);
 };

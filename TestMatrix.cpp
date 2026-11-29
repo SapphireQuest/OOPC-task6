@@ -11,5 +11,11 @@ int main()
     a = b;
 
     std::cout << c << std::endl;
+    std::cout << c(0,0) << std::endl;
+
+    Matrix e(2,2,1);
+    Matrix d = e;
+    d(0,0) = 7;
+    std::cout << e(0,0) << " " << d(0,0) << std::endl;
     return 0;
 }

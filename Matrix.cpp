@@ -85,3 +85,33 @@ std::ostream& operator<<(std::ostream& os, const Matrix& m)
     }
     return os;
 }
+
+
+Matrix::Proxy::Proxy(Matrix& m, int row, int column) : m(m), row(row), column(column){}
+
+Matrix::Proxy Matrix::operator()(int row, int column)
+{
+    Proxy p(*this, row, column);
+    return p;
+}
+
+Matrix::Proxy::operator double() const
+{
+   return m.read(row, column);
+}
+
+double Matrix::read(int row, int column) const
+{
+    return this->block->data[row][column];
+}
+
+Matrix::Proxy& Matrix::Proxy::operator=(double value)
+{
+    this->m.write(row, column, value);
+    return *this;
+}
+
+void Matrix::write(int row, int column, double value)
+{
+    this->block->data[row][column] = value;
+}
