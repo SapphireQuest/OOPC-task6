@@ -46,6 +46,17 @@ bool Matrix::isSizeValid(int rows, int columns)
     return rows > 0 && columns > 0;
 }
 
+bool Matrix::isIndexValid(int rowidx, int columnidx) const
+{
+    int numOfRows = this->block->rows;
+    int numOfCols = this->block->columns;
+    if(rowidx >= numOfRows || columnidx >= numOfCols || rowidx < 0 || columnidx < 0)
+    {
+        return false;
+    } 
+    return true;
+}
+
 
 Matrix::Matrix(const Matrix& m)
 {
@@ -102,6 +113,10 @@ Matrix::Proxy::operator double() const
 
 double Matrix::read(int row, int column) const
 {
+    if(!isIndexValid(row,column))
+    {
+        throw InvalidIndexException();
+    }
     return this->block->data[row][column];
 }
 
@@ -112,6 +127,16 @@ Matrix::Proxy& Matrix::Proxy::operator=(double value)
 }
 
 void Matrix::write(int row, int column, double value)
+{
+    if(!isIndexValid(row,column))
+    {
+        throw InvalidIndexException();
+    }
+    this->detach(); 
+    this->block->data[row][column] = value;
+}
+
+void Matrix::detach()
 {
     if(this->block->refcount > 1)
     {
@@ -125,9 +150,7 @@ void Matrix::write(int row, int column, double value)
         this->block->refcount--;
         this->block = newBlock;
     }
-    this->block->data[row][column] = value;
 }
-
 
 Matrix::Proxy& Matrix::Proxy::operator=(const Proxy& other)
 {

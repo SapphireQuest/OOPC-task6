@@ -26,9 +26,9 @@ int main()
     try{
         Matrix z(0,3);
     }
-    catch (const MatrixException& e)
+    catch (const MatrixException& ex)
     {
-        std::cout << e.what() << std::endl;
+        std::cout << ex.what() << std::endl;
     }
 
     return 0;

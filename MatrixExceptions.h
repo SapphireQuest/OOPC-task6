@@ -12,3 +12,9 @@ class InvalidSizeException : public MatrixException
     public:
         const char* what() const noexcept override { return "Invalid Size of the Matrix."; }
 };
+
+class InvalidIndexException : public MatrixException
+{
+    public:
+        const char* what() const noexcept override { return "Invalid index."; }
+};

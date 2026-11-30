@@ -8,7 +8,9 @@ class Matrix
     
     Data_Block* block;
     static bool isSizeValid(int rows, int columns); 
+    bool isIndexValid(int rowidx, int columnidx) const;
     void release();
+    void detach();
 
     public:
         Matrix(int rows, int columns, double value = 0);
