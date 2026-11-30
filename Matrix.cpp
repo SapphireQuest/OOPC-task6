@@ -170,7 +170,7 @@ bool Matrix::operator==(const Matrix& m) const
     {
         return true;
     }
-    if(this->block->rows != m.block->rows || this->block->columns != m.block->columns)
+    if(isSizeDifferent(m))
     {
         return false;
     }
@@ -191,3 +191,57 @@ bool Matrix::operator!=(const Matrix& m) const
 {
     return !(*this == m);
 }
+
+Matrix& Matrix::operator+=(const Matrix& m)
+{
+    if(isSizeDifferent(m))
+    {
+        throw DimensionMismatchException();
+    }
+    this->detach();
+    for(int r = 0; r < this->block->rows; r++)
+    {
+        for(int c = 0; c < this->block->columns; c++)
+        {
+            this->block->data[r][c] += m.block->data[r][c];
+        }
+    }
+    return *this;
+}
+
+bool Matrix::isSizeDifferent(const Matrix& m) const
+{
+    return this->block->rows != m.block->rows || this->block->columns != m.block->columns;
+}
+
+Matrix& Matrix::operator-=(const Matrix& m)
+{
+    if(isSizeDifferent(m))
+    {
+        throw DimensionMismatchException();
+    }
+    this->detach();
+    for(int r = 0; r < this->block->rows; r++)
+    {
+        for(int c = 0; c < this->block->columns; c++)
+        {
+            this->block->data[r][c] -= m.block->data[r][c];
+        }
+    }
+    return *this;
+}
+
+Matrix Matrix::operator+(const Matrix& m) const
+{
+    Matrix res = *this;
+    res += m;
+    return res;
+}
+
+Matrix Matrix::operator-(const Matrix& m) const
+{
+    Matrix res = *this;
+    res -= m;
+    return res;
+}
+

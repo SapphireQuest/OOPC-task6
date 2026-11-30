@@ -9,6 +9,7 @@ class Matrix
     Data_Block* block;
     static bool isSizeValid(int rows, int columns); 
     bool isIndexValid(int rowidx, int columnidx) const;
+    bool isSizeDifferent(const Matrix& m) const;
     void release();
     void detach();
 
@@ -23,6 +24,10 @@ class Matrix
         Proxy operator()(int row, int column);
         bool operator==(const Matrix& m) const;
         bool operator!=(const Matrix& m) const;
+        Matrix& operator+=(const Matrix& m);
+        Matrix& operator-=(const Matrix& m);
+        Matrix operator+(const Matrix& m) const;
+        Matrix operator-(const Matrix& m) const;
         friend std::ostream& operator<<(std::ostream& os, const Matrix& m);
 };
 
