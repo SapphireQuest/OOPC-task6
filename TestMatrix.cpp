@@ -2,6 +2,7 @@
 #include "MatrixExceptions.h"
 
 #include <iostream>
+#include <fstream>
 
 
 int main()
@@ -31,5 +32,16 @@ int main()
         std::cout << ex.what() << std::endl;
     }
 
+    std::ifstream f("matrix.txt");
+    if (!f.is_open())
+    {
+        std::cout << "Nie udalo sie otworzyc matrix.txt" << std::endl;
+    }
+    else
+    {
+        Matrix m(1, 1);
+        f >> m;
+        std::cout << m;
+    }
     return 0;
 }

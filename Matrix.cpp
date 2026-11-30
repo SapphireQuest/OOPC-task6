@@ -53,7 +53,7 @@ bool Matrix::isIndexValid(int rowidx, int columnidx) const
     if(rowidx >= numOfRows || columnidx >= numOfCols || rowidx < 0 || columnidx < 0)
     {
         return false;
-    } 
+    }
     return true;
 }
 
@@ -86,6 +86,8 @@ std::ostream& operator<<(std::ostream& os, const Matrix& m)
 {
     int rows = m.block->rows;
     int cols = m.block->columns;
+    os << rows << " " << cols;
+    os << "\n";
     for(int r = 0; r < rows; r++)
     {
         for(int c = 0; c < cols;c++)
@@ -96,6 +98,34 @@ std::ostream& operator<<(std::ostream& os, const Matrix& m)
         os << "\n";
     }
     return os;
+}
+
+std::istream& operator>>(std::istream& is, Matrix& m)
+{
+    int numOfRows, numOfCols;
+    double value;
+    if (!(is >> numOfRows >> numOfCols))
+    {
+        throw ReadErrorException();
+    }
+    if(!Matrix::isSizeValid(numOfRows, numOfCols))
+    {
+        throw InvalidSizeException();
+    }
+    Matrix tmp(numOfRows, numOfCols);
+    for(int r = 0; r < numOfRows; r++)
+    {
+        for(int c = 0; c < numOfCols; c++)
+        {
+            if (!(is >> value))
+            {
+                throw ReadErrorException();
+            }
+            tmp.block->data[r][c] = value;
+        }
+    }
+    m = tmp;
+    return is;
 }
 
 

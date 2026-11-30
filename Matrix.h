@@ -31,6 +31,7 @@ class Matrix
         Matrix operator*(const Matrix& m) const;
         Matrix& operator*=(const Matrix& m);
         friend std::ostream& operator<<(std::ostream& os, const Matrix& m);
+        friend std::istream& operator>>(std::istream& is, Matrix& m); 
 };
 
 class Matrix::Data_Block

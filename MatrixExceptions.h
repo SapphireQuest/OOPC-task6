@@ -24,3 +24,9 @@ class DimensionMismatchException : public MatrixException
     public:
         const char* what() const noexcept override { return "Invalid dimensions of one of the matrixes."; }
 };
+
+class ReadErrorException : public MatrixException
+{
+    public:
+        const char* what() const noexcept override { return "Failed to read contents of the matrix file."; }
+};
