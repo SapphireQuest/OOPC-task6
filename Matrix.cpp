@@ -41,6 +41,13 @@ Matrix::~Matrix()
     this->release(); 
 }
 
+Matrix::Matrix(const Matrix& m)
+{
+    m.block->refcount++;
+    this->block = m.block;
+}
+
+
 bool Matrix::isSizeValid(int rows, int columns) 
 {
     return rows > 0 && columns > 0;
@@ -57,12 +64,6 @@ bool Matrix::isIndexValid(int rowidx, int columnidx) const
     return true;
 }
 
-
-Matrix::Matrix(const Matrix& m)
-{
-    m.block->refcount++;
-    this->block = m.block;
-}
 
 Matrix& Matrix::operator=(const Matrix& m)
 {
