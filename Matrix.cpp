@@ -245,3 +245,36 @@ Matrix Matrix::operator-(const Matrix& m) const
     return res;
 }
 
+Matrix Matrix::operator*(const Matrix& m) const 
+{
+    int row1 = this->block->rows;
+    int column1 = this->block->columns;
+    int row2 = m.block->rows;
+    int column2 = m.block->columns;
+    if(row2 != column1)
+    {
+        throw DimensionMismatchException();
+    }
+
+    Matrix res(row1,column2, 0);
+
+    for(int r = 0; r < row1; r++)
+    {
+        for(int c = 0; c < column2; c++)
+        {
+            double multi = 0;
+            for(int i = 0; i < column1; i++)
+            {
+                multi += this->block->data[r][i] * m.block->data[i][c];  
+            }
+            res.block->data[r][c] = multi;
+        }
+    }
+    return res;
+}
+
+Matrix& Matrix::operator*=(const Matrix& m)
+{
+    *this = *this * m;
+    return *this;
+}
