@@ -18,3 +18,9 @@ class InvalidIndexException : public MatrixException
     public:
         const char* what() const noexcept override { return "Invalid index."; }
 };
+
+class DimensionMismatchException : public MatrixException
+{
+    public:
+        const char* what() const noexcept override { return "Invalid dimensions of one of the matrixes."; }
+};

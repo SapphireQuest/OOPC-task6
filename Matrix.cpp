@@ -163,3 +163,31 @@ double Matrix::operator()(int row, int column) const
 {
     return this->read(row, column);
 }
+
+bool Matrix::operator==(const Matrix& m) const
+{
+    if(this->block == m.block)
+    {
+        return true;
+    }
+    if(this->block->rows != m.block->rows || this->block->columns != m.block->columns)
+    {
+        return false;
+    }
+    for(int r = 0; r < this->block->rows; r++)
+    {
+        for(int c = 0; c < this->block->columns; c++)
+        {
+            if(this->block->data[r][c] != m.block->data[r][c])
+            {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
+bool Matrix::operator!=(const Matrix& m) const
+{
+    return !(*this == m);
+}

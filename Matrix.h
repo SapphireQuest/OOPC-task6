@@ -16,11 +16,13 @@ class Matrix
         Matrix(int rows, int columns, double value = 0);
         Matrix(const Matrix& m);
         ~Matrix();
+        double read(int row, int column) const;
+        void write(int row, int column, double value);
         Matrix& operator=(const Matrix& m);
         double operator()(int row, int column) const;
         Proxy operator()(int row, int column);
-        double read(int row, int column) const;
-        void write(int row, int column, double value);
+        bool operator==(const Matrix& m) const;
+        bool operator!=(const Matrix& m) const;
         friend std::ostream& operator<<(std::ostream& os, const Matrix& m);
 };
 
